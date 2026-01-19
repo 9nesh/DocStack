@@ -1,6 +1,8 @@
 """Report generation utilities (stub implementation)."""
 
-from typing import Any, Dict, List
+from __future__ import annotations
+
+from typing import Any
 
 from docschemas import Change, Report
 
@@ -26,7 +28,7 @@ def format_report(report: Report, *, format: str = "text") -> str:
 def filter_changes(
     report: Report,
     *,
-    types: List[str],
+    types: list[str],
     section_path: str = ""
 ) -> Report:
     """Filter changes by type or location.
@@ -47,7 +49,7 @@ def filter_changes(
     raise NotImplementedError("Report filtering not yet implemented")
 
 
-def summarize_report(report: Report) -> Dict[str, Any]:
+def summarize_report(report: Report) -> dict[str, Any]:
     """Generate summary statistics for a report.
 
     TODO: Full implementation coming soon.

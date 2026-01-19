@@ -1,6 +1,6 @@
 """PDF document loader."""
 
-from typing import List, Optional
+from __future__ import annotations
 
 from pypdf import PdfReader
 
@@ -10,7 +10,7 @@ from ..anchors import make_block_id
 from ..normalize import normalize_text
 
 
-def load_pdf(path: str, *, source: Optional[str] = None) -> Document:
+def load_pdf(path: str, *, source: str | None = None) -> Document:
     """Load PDF document.
 
     Extracts text from each page and splits into paragraphs on blank lines.
@@ -24,7 +24,7 @@ def load_pdf(path: str, *, source: Optional[str] = None) -> Document:
         Structured Document
     """
     reader = PdfReader(path)
-    blocks: List[Block] = []
+    blocks: list[Block] = []
     block_index = 0
 
     for page_num, page in enumerate(reader.pages, start=1):

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Optional
 
 from docschemas import Document
 
@@ -13,7 +12,7 @@ from .loaders.pdf import load_pdf
 from .loaders.txt import load_txt
 
 
-def load(path: str, *, format: Optional[str] = None) -> Document:
+def load(path: str, *, format: str | None = None) -> Document:
     """Load a document from file.
 
     Automatically detects format from file extension unless explicitly provided.

@@ -1,7 +1,8 @@
 """Anchor generation utilities."""
 
+from __future__ import annotations
+
 import hashlib
-from typing import Optional, Tuple
 
 from .normalize import normalize_text
 
@@ -9,8 +10,8 @@ from .normalize import normalize_text
 def make_block_id(
     *,
     kind: str,
-    page: Optional[int],
-    section_path: Tuple[str, ...],
+    page: int | None,
+    section_path: tuple[str, ...],
     text: str
 ) -> str:
     """Generate deterministic block ID from block properties.

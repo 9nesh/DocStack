@@ -1,7 +1,8 @@
 """Markdown document loader."""
 
+from __future__ import annotations
+
 import re
-from typing import List, Optional
 
 from docschemas import Anchor, Block, Document
 
@@ -11,7 +12,7 @@ from ..normalize import normalize_text
 _HEADING_PATTERN = re.compile(r"^(#{1,6})\s+(.*)$")
 
 
-def load_md(text: str, *, source: Optional[str] = None) -> Document:
+def load_md(text: str, *, source: str | None = None) -> Document:
     """Load Markdown document.
 
     Parses headings (# through ######) and paragraphs. Maintains
@@ -27,9 +28,9 @@ def load_md(text: str, *, source: Optional[str] = None) -> Document:
     t = normalize_text(text)
     lines = t.split("\n")
 
-    section_path: List[str] = []
-    blocks: List[Block] = []
-    buf: List[str] = []
+    section_path: list[str] = []
+    blocks: list[Block] = []
+    buf: list[str] = []
     block_index = 0
 
     def flush_paragraph() -> None:

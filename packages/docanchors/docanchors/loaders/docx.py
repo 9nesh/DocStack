@@ -1,6 +1,6 @@
 """Microsoft Word (DOCX) document loader."""
 
-from typing import List, Optional
+from __future__ import annotations
 
 from docx import Document as DocxDocument
 
@@ -10,7 +10,7 @@ from ..anchors import make_block_id
 from ..normalize import normalize_text
 
 
-def load_docx(path: str, *, source: Optional[str] = None) -> Document:
+def load_docx(path: str, *, source: str | None = None) -> Document:
     """Load DOCX document.
 
     Extracts paragraphs and detects headings via paragraph styles.
@@ -25,8 +25,8 @@ def load_docx(path: str, *, source: Optional[str] = None) -> Document:
     """
     d = DocxDocument(path)
 
-    section_path: List[str] = []
-    blocks: List[Block] = []
+    section_path: list[str] = []
+    blocks: list[Block] = []
     block_index = 0
 
     for para in d.paragraphs:

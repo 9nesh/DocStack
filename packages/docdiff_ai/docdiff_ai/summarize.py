@@ -1,6 +1,8 @@
 """AI-powered change summarization (stub implementation)."""
 
-from typing import Any, Dict, List, Optional
+from __future__ import annotations
+
+from typing import Any
 
 from docschemas import Change, Report
 
@@ -9,9 +11,9 @@ def summarize_changes(
     report: Report,
     *,
     provider: str = "openai",
-    model: Optional[str] = None,
+    model: str | None = None,
     style: str = "executive",
-    config: Optional[Dict[str, Any]] = None
+    config: dict[str, Any] | None = None
 ) -> str:
     """Generate natural language summary of changes.
 
@@ -45,7 +47,7 @@ def summarize_changes(
 def explain_change(
     change: Change,
     *,
-    context: Optional[Dict[str, Any]] = None
+    context: dict[str, Any] | None = None
 ) -> str:
     """Generate natural language explanation of a single change.
 
@@ -65,10 +67,10 @@ def explain_change(
 
 
 def detect_intent(
-    changes: List[Change],
+    changes: list[Change],
     *,
     provider: str = "openai"
-) -> List[str]:
+) -> list[str]:
     """Detect author intent from change patterns.
 
     TODO: Full implementation coming soon.

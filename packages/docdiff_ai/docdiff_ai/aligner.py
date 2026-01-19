@@ -1,18 +1,20 @@
 """AI-powered block alignment (stub implementation)."""
 
-from typing import Any, Dict, List, Optional
+from __future__ import annotations
+
+from typing import Any
 
 from docschemas import Block
 
 
 def ai_align(
-    blocks_a: List[Block],
-    blocks_b: List[Block],
+    blocks_a: list[Block],
+    blocks_b: list[Block],
     *,
     provider: str = "openai",
-    model: Optional[str] = None,
-    config: Optional[Dict[str, Any]] = None
-) -> List[tuple[Optional[Block], Optional[Block]]]:
+    model: str | None = None,
+    config: dict[str, Any] | None = None
+) -> list[tuple[Block | None, Block | None]]:
     """Use AI to improve block alignment between versions.
 
     TODO: Full implementation coming soon.

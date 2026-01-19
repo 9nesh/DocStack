@@ -1,6 +1,6 @@
 """Plain text document loader."""
 
-from typing import Optional
+from __future__ import annotations
 
 from docschemas import Anchor, Block, Document
 
@@ -8,7 +8,7 @@ from ..anchors import make_block_id
 from ..normalize import normalize_text
 
 
-def load_txt(text: str, *, source: Optional[str] = None) -> Document:
+def load_txt(text: str, *, source: str | None = None) -> Document:
     """Load plain text document.
 
     Splits text into paragraphs on blank lines. Each paragraph becomes

@@ -1,6 +1,8 @@
 """Core diff engine (stub implementation)."""
 
-from typing import Any, Dict, Optional
+from __future__ import annotations
+
+from typing import Any
 
 from docschemas import Document, Report
 
@@ -10,7 +12,7 @@ def diff(
     b: Document,
     *,
     threshold: float = 0.8,
-    options: Optional[Dict[str, Any]] = None
+    options: dict[str, Any] | None = None
 ) -> Report:
     """Compute structure-aware diff between two documents.
 
