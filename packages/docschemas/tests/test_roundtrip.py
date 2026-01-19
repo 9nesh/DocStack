@@ -1,7 +1,5 @@
 """Test serialization roundtrip for all models."""
 
-import pytest
-
 from docschemas import Anchor, Block, Change, Document, Report
 
 

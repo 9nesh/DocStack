@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from docschemas import Change, Report
+from docschemas import Report
 
 
 def format_report(report: Report, *, format: str = "text") -> str:

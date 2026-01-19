@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 from pydantic import BaseModel, Field
 
@@ -25,13 +25,13 @@ class Anchor(BaseModel):
         meta: Additional metadata (format-specific)
     """
 
-    page: Optional[int] = None
-    section_path: Tuple[str, ...] = ()
+    page: int | None = None
+    section_path: tuple[str, ...] = ()
     kind: str = "paragraph"
     block_index: int = 0
     block_id: str = ""
-    span: Optional[Tuple[int, int]] = None
-    meta: Dict[str, Any] = Field(default_factory=dict)
+    span: tuple[int, int] | None = None
+    meta: dict[str, Any] = Field(default_factory=dict)
 
 
 class Block(BaseModel):
@@ -47,7 +47,7 @@ class Block(BaseModel):
     type: str
     text: str
     anchor: Anchor
-    meta: Dict[str, Any] = Field(default_factory=dict)
+    meta: dict[str, Any] = Field(default_factory=dict)
 
 
 class Document(BaseModel):
@@ -63,17 +63,17 @@ class Document(BaseModel):
         schema_version: Version of the schema for forward compatibility
     """
 
-    source: Optional[str] = None
-    meta: Dict[str, Any] = Field(default_factory=dict)
-    blocks: List[Block] = Field(default_factory=list)
+    source: str | None = None
+    meta: dict[str, Any] = Field(default_factory=dict)
+    blocks: list[Block] = Field(default_factory=list)
     schema_version: str = SCHEMA_VERSION
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Serialize to dictionary."""
         return self.model_dump()
 
     @classmethod
-    def from_dict(cls, data: Dict[str, Any]) -> Document:
+    def from_dict(cls, data: dict[str, Any]) -> Document:
         """Deserialize from dictionary."""
         return cls.model_validate(data)
 
@@ -92,7 +92,7 @@ class Change(BaseModel):
 
     type: str  # add, delete, modify, move
     block_id: str
-    meta: Dict[str, Any] = Field(default_factory=dict)
+    meta: dict[str, Any] = Field(default_factory=dict)
 
 
 class Report(BaseModel):
@@ -108,8 +108,8 @@ class Report(BaseModel):
         schema_version: Schema version for forward compatibility
     """
 
-    source_a: Optional[str] = None
-    source_b: Optional[str] = None
-    changes: List[Change] = Field(default_factory=list)
-    meta: Dict[str, Any] = Field(default_factory=dict)
+    source_a: str | None = None
+    source_b: str | None = None
+    changes: list[Change] = Field(default_factory=list)
+    meta: dict[str, Any] = Field(default_factory=dict)
     schema_version: str = SCHEMA_VERSION
