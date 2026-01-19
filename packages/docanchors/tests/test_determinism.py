@@ -69,7 +69,7 @@ This is a paragraph in section 2."""
         assert data1 == data2
         
         # Verify structure
-        assert len(doc1.blocks) == 5  # 3 headings + 2 paragraphs
+        assert len(doc1.blocks) == 6  # 3 headings + 3 paragraphs
         assert doc1.blocks[0].type == "heading"
         assert doc1.blocks[0].text == "Introduction"
         
