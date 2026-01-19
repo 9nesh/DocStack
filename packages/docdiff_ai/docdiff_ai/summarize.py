@@ -14,25 +14,25 @@ def summarize_changes(
     config: Optional[Dict[str, Any]] = None
 ) -> str:
     """Generate natural language summary of changes.
-    
+
     TODO: Full implementation coming soon.
-    
+
     This will use AI to:
     - Generate executive summaries of document changes
     - Highlight key modifications and their impact
     - Group related changes into coherent narratives
     - Support multiple summary styles (executive, technical, detailed)
-    
+
     Args:
         report: Diff report to summarize
         provider: AI provider (openai, anthropic, local, etc.)
         model: Optional model override
         style: Summary style (executive, technical, detailed, bullet)
         config: Provider-specific configuration
-        
+
     Returns:
         Natural language summary
-        
+
     Raises:
         NotImplementedError: This is a stub
     """
@@ -48,16 +48,16 @@ def explain_change(
     context: Optional[Dict[str, Any]] = None
 ) -> str:
     """Generate natural language explanation of a single change.
-    
+
     TODO: Full implementation coming soon.
-    
+
     Args:
         change: Change to explain
         context: Optional context (surrounding blocks, metadata)
-        
+
     Returns:
         Natural language explanation
-        
+
     Raises:
         NotImplementedError: This is a stub
     """
@@ -70,22 +70,22 @@ def detect_intent(
     provider: str = "openai"
 ) -> List[str]:
     """Detect author intent from change patterns.
-    
+
     TODO: Full implementation coming soon.
-    
+
     Examples:
     - "Reorganized section structure"
     - "Updated technical specifications"
     - "Fixed typos and grammar"
     - "Added new compliance requirements"
-    
+
     Args:
         changes: List of changes to analyze
         provider: AI provider
-        
+
     Returns:
         List of detected intents
-        
+
     Raises:
         NotImplementedError: This is a stub
     """

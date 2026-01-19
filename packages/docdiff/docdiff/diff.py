@@ -13,24 +13,24 @@ def diff(
     options: Optional[Dict[str, Any]] = None
 ) -> Report:
     """Compute structure-aware diff between two documents.
-    
+
     TODO: Full implementation coming soon.
-    
+
     This will implement:
     - Block matching using stable anchors
     - Move detection (content that relocated)
     - Similarity scoring for modified blocks
     - Hierarchical change grouping
-    
+
     Args:
         a: First document (typically the "before" version)
         b: Second document (typically the "after" version)
         threshold: Similarity threshold for matching modified blocks (0.0-1.0)
         options: Additional diff configuration
-        
+
     Returns:
         Report containing detected changes
-        
+
     Raises:
         NotImplementedError: This is a stub
     """

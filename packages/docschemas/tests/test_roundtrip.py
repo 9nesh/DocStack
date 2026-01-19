@@ -36,25 +36,25 @@ def test_document_roundtrip() -> None:
             ),
         ]
     )
-    
+
     # Serialize to dict
     data = doc.to_dict()
-    
+
     # Deserialize back
     doc2 = Document.from_dict(data)
-    
+
     # Verify equality
     assert doc2.source == doc.source
     assert doc2.meta == doc.meta
     assert doc2.schema_version == doc.schema_version
     assert len(doc2.blocks) == len(doc.blocks)
-    
+
     # Check first block
     assert doc2.blocks[0].type == "heading"
     assert doc2.blocks[0].text == "Introduction"
     assert doc2.blocks[0].anchor.block_id == "abc123"
     assert doc2.blocks[0].anchor.section_path == ("Introduction",)
-    
+
     # Check second block
     assert doc2.blocks[1].type == "paragraph"
     assert doc2.blocks[1].anchor.page == 1
@@ -65,7 +65,7 @@ def test_empty_document_roundtrip() -> None:
     doc = Document()
     data = doc.to_dict()
     doc2 = Document.from_dict(data)
-    
+
     assert doc2.source is None
     assert doc2.blocks == []
     assert doc2.meta == {}
@@ -82,10 +82,10 @@ def test_report_roundtrip() -> None:
         ],
         meta={"timestamp": "2026-01-19"}
     )
-    
+
     data = report.model_dump()
     report2 = Report.model_validate(data)
-    
+
     assert report2.source_a == "v1.pdf"
     assert report2.source_b == "v2.pdf"
     assert len(report2.changes) == 2
@@ -99,7 +99,7 @@ def test_anchor_optional_fields() -> None:
     assert a1.page is None
     assert a1.section_path == ()
     assert a1.span is None
-    
+
     # Full anchor
     a2 = Anchor(
         page=5,
@@ -110,10 +110,10 @@ def test_anchor_optional_fields() -> None:
         span=(100, 200),
         meta={"custom": "data"}
     )
-    
+
     data = a2.model_dump()
     a3 = Anchor.model_validate(data)
-    
+
     assert a3.page == 5
     assert a3.section_path == ("Ch1", "Sec1")
     assert a3.span == (100, 200)

@@ -15,39 +15,39 @@ from .loaders.txt import load_txt
 
 def load(path: str, *, format: Optional[str] = None) -> Document:
     """Load a document from file.
-    
+
     Automatically detects format from file extension unless explicitly provided.
-    
+
     Supported formats:
     - PDF (.pdf)
     - Microsoft Word (.docx)
     - Markdown (.md, .markdown)
     - Plain text (.txt)
-    
+
     Args:
         path: Path to document file
         format: Optional explicit format override (pdf, docx, md, txt)
-        
+
     Returns:
         Structured Document with stable anchors
-        
+
     Raises:
         ValueError: If format is unsupported
         FileNotFoundError: If file doesn't exist
-        
+
     Example:
         >>> doc = load("report.pdf")
         >>> print(f"Found {len(doc.blocks)} blocks")
         >>> print(doc.blocks[0].anchor.block_id)
     """
     p = Path(path)
-    
+
     if not p.exists():
         raise FileNotFoundError(f"File not found: {path}")
-    
+
     # Determine format
     fmt = (format or p.suffix.lower().lstrip(".")).strip()
-    
+
     if fmt == "pdf":
         return load_pdf(str(p), source=str(p))
     elif fmt == "docx":

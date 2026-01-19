@@ -11,10 +11,10 @@ SCHEMA_VERSION = "0.1.0"
 
 class Anchor(BaseModel):
     """Stable anchor for a document block.
-    
+
     An Anchor provides a stable, deterministic identifier for a block of content,
     enabling reliable diff and change tracking across document versions.
-    
+
     Attributes:
         page: Optional page number (1-indexed, primarily for PDFs)
         section_path: Hierarchical path through document structure (e.g., ("Chapter 1", "Section 1.1"))
@@ -36,7 +36,7 @@ class Anchor(BaseModel):
 
 class Block(BaseModel):
     """A single block of content within a document.
-    
+
     Attributes:
         type: Block type (heading, paragraph, list_item, table, caption, etc.)
         text: The textual content of the block
@@ -52,10 +52,10 @@ class Block(BaseModel):
 
 class Document(BaseModel):
     """A structured document composed of blocks.
-    
+
     This is the primary output format for document parsing and the input
     format for diff and AI operations.
-    
+
     Attributes:
         source: Original file path or identifier
         meta: Document-level metadata (format, page count, etc.)
@@ -81,9 +81,9 @@ class Document(BaseModel):
 # Stubs for future diff/report functionality
 class Change(BaseModel):
     """Represents a single change between document versions.
-    
+
     NOTE: This is a stub for future implementation in docdiff.
-    
+
     Attributes:
         type: Change type (add, delete, modify, move)
         block_id: ID of the affected block
@@ -97,9 +97,9 @@ class Change(BaseModel):
 
 class Report(BaseModel):
     """Report of changes between two document versions.
-    
+
     NOTE: This is a stub for future implementation in docdiff.
-    
+
     Attributes:
         source_a: Identifier for first document
         source_b: Identifier for second document
