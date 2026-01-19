@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from docx import Document as DocxDocument
+
 from docschemas import Anchor, Block, Document
 
 from ..anchors import make_block_id
