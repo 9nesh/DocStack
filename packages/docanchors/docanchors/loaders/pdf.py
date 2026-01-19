@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from pypdf import PdfReader
-
 from docschemas import Anchor, Block, Document
 
 from ..anchors import make_block_id
