@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pytest-cov
+          
+          # Install packages in dependency order
+          pip install -e packages/docschemas
+          pip install -e packages/docanchors
+          pip install -e packages/docdiff
+          pip install -e packages/docdiff_ai
+      
+      - name: Run tests for docschemas
+        run: |
+          cd packages/docschemas
+          pytest tests/ -v
+      
+      - name: Run tests for docanchors
+        run: |
+          cd packages/docanchors
+          pytest tests/ -v --cov=docanchors --cov-report=term
+      
+      - name: Check imports for stub packages
+        run: |
+          # Verify stub packages are importable
+          python -c "import docdiff; print('docdiff OK')"
+          python -c "import docdiff_ai; print('docdiff_ai OK')"
+      
+      - name: Run example scripts
+        run: |
+          python examples/01_anchor_dump.py examples/sample.md --limit 3
+          python examples/02_diff_stub.py examples/sample.md examples/sample.md || true
+
+  lint:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      
+      - name: Install linting tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff mypy
+          pip install -e packages/docschemas
+          pip install -e packages/docanchors
+      
+      - name: Run ruff
+        run: |
+          ruff check packages/
+      
+      - name: Run mypy on docschemas
+        run: |
+          cd packages/docschemas
+          mypy docschemas/ --ignore-missing-imports
+      
+      - name: Run mypy on docanchors
+        run: |
+          cd packages/docanchors
+          mypy docanchors/ --ignore-missing-imports

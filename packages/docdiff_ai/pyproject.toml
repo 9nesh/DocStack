@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docdiff-ai"
+version = "0.1.0"
+description = "Optional AI augmentations for document diff (coming soon)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Inesh Tickoo"}]
+dependencies = [
+    "docschemas>=0.1.0",
+    "docdiff>=0.1.0",
+    "pydantic>=2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/9nesh/DocStack"
+Repository = "https://github.com/9nesh/DocStack"
